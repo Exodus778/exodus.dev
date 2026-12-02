@@ -1,0 +1,180 @@
+/* Comfortable reading at real viewing sizes. */
+.desktop-navigation > a { font-size: 13px; }
+.site-hero { height: 980px; }
+.hero-copy { bottom: 96px; }
+.hero-copy > p:not(.hero-copy-eyebrow) { color: #b7aac4; font-size: 14px; line-height: 1.85; }
+.about-copy > p:not(.eyebrow) { color: #75697f; font-size: 15px; }
+.section-description { color: #796a84; font-size: 14px; }
+.architecture-node h4 { font-size: 12px; }
+.architecture-node p { color: #a08bad; font-size: 9px; }
+.architecture-node-tools { color: #9b7aaa; font-size: 9px; }
+.engineering-card-heading p { color: #957ea3; font-size: 12px; }
+.engineering-card-footer { color: #a080ad; font-size: 9px; }
+.project-category-line { font-size: 10px; }
+.project-card-copy > p { color: #7b6687; font-size: 14px; line-height: 1.85; }
+.project-tech-tags > span { color: #886197; font-size: 9px; }
+.project-card-bottom > .text-button { font-size: 11px; }
+.project-concept-badge { font-size: 9px; }
+.work-toolbar > p { font-size: 10px; }
+.work-footnote p { color: #9576a0; font-size: 11px; }
+.expertise-card > p { color: #b2a0bf; font-size: 13px; line-height: 1.9; }
+.expertise-tags > span { color: #b29ac0; font-size: 9px; }
+.expertise-card small { font-size: 9px; }
+.expertise-section .section-description { color: #ae98be; }
+.stack-group-label { font-size: 12px; }
+.stack-chip { color: #bca4ca; font-size: 11px; }
+.stack-intro > p:last-child { color: #a88ab9; font-size: 13px; }
+.process-grid p { color: #80698d; font-size: 14px; line-height: 1.85; }
+.developer-faq-item > button { font-size: 14px; }
+.developer-faq-answer p { color: #8c7199; font-size: 13px; }
+.developer-contact-copy > p:not(.eyebrow):not(.contact-email-pending) { color: #b29ac0; font-size: 15px; line-height: 1.9; }
+.contact-promise > span { color: #b99bc8; font-size: 10px; }
+.contact-email-pending { color: #a786b9; font-size: 11px; }
+.project-enquiry-form label { color: #c6aed3; font-size: 12px; }
+.project-enquiry-form input,
+.project-enquiry-form textarea { font-size: 13px; }
+.project-enquiry-form input::placeholder,
+.project-enquiry-form textarea::placeholder { color: #94729f; }
+.enquiry-form-heading { font-size: 11px; }
+.enquiry-form-heading small { font-size: 9px; }
+.enquiry-form-bottom > p { color: #ac8ebb; font-size: 9px; }
+.enquiry-form-bottom .button { min-height: 45px; font-size: 11px; }
+.enquiry-form-note { color: #a082ae; font-size: 9px; }
+.footer-message > p { color: #9876aa; font-size: 10px; }
+.footer-links > a { color: #a582b7; font-size: 11px; }
+.footer-links > span,
+.footer-connect > span { font-size: 9px; }
+.footer-connect > p { color: #9871aa; font-size: 10px; }
+.footer-bottom { color: #8e689d; font-size: 9px; }
+.footer-bottom > a { color: #b18ac0; }
+.project-overview-heading > p { font-size: 14px; }
+.project-overview-grid p { font-size: 14px; }
+.project-overview-grid li { font-size: 13px; }
+.project-overview-grid p.architecture-note { font-size: 11px; }
+.project-demo-disclosure p { font-size: 12px; }
+.project-demo-disclosure small { font-size: 10px; }
+.prototype-note { font-size: 10px; }
+.enquiry-draft > p:first-child { font-size: 13px; }
+.enquiry-draft .draft-status { font-size: 11px; }
+.skip-link { position: fixed; top: 12px; left: 16px; z-index: 1000; border-radius: 8px; padding: 12px 18px; background: #f5edff; color: #392044; font-size: 13px; font-weight: 650; transform: translateY(-150%); transition: transform .2s; }
+.skip-link:focus { transform: translateY(0); }
+
+/* Clearer text inside the functional app previews. */
+.interactive-demo .demo-side-item { font-size: 11px; }
+.interactive-demo .demo-project-item { font-size: 10px; }
+.interactive-demo .demo-app-header strong { font-size: 11px; }
+.interactive-demo .demo-search input { font-size: 10px; }
+.interactive-demo .demo-page-heading p:last-child { font-size: 11px; }
+.interactive-demo .orbit-stat-grid p { font-size: 9px; }
+.interactive-demo .orbit-stat-grid small { font-size: 8px; }
+.interactive-demo .demo-panel-heading h4 { font-size: 13px; }
+.interactive-demo .demo-tabs button { font-size: 10px; }
+.interactive-demo .task-title { color: #9067a3; font-size: 11px; }
+.interactive-demo .task-tag { font-size: 8px; }
+.interactive-demo .orbit-project-card > p { font-size: 10px; }
+.interactive-demo .signal-demo .demo-panel-heading h4 { font-size: 12px; }
+.interactive-demo .signal-demo .demo-panel-heading p { font-size: 9px; }
+.interactive-demo .signal-chart-legend { font-size: 9px; }
+.signal-chart text { font-size: 12px; }
+.interactive-demo .signal-page-table > div,
+.interactive-demo .signal-page-table strong { font-size: 10px; }
+.interactive-demo .signal-page-table small { font-size: 9px; }
+.interactive-demo .signal-page-search input { font-size: 9px; }
+.interactive-demo .signal-channels h4 { font-size: 11px; }
+
+.site-dialog { position: fixed; inset: 0; }
+.about-resume-link { margin-left: 22px; }
+.orbit-card { backface-visibility: hidden; }
+.project-overview-heading > p,
+.project-overview-grid p { color: #876591; }
+.project-overview-grid li { color: #8c639b; }
+.project-overview-grid p.architecture-note { color: #9c77a9; }
+.project-demo-disclosure p { color: #8f679e; }
+.project-demo-disclosure small { color: #a080ad; }
+.project-prototype .interactive-demo .demo-scene { height: min(660px, calc(100dvh - 250px)); min-height: 360px; }
+.form-demo.is-bag-open { overflow: hidden; }
+.form-error { margin-bottom: 16px; border: 1px solid #e39cca30; border-radius: 8px; padding: 10px 12px; background: #a85b8a12; color: #e0bad6; font-size: 11px; line-height: 1.7; }
+.task-title { overflow-wrap: anywhere; }
+.interactive-demo .orbit-demo .demo-side-item { color: #876394; }
+.interactive-demo .orbit-demo .demo-side-item.active { color: #82509e; }
+.interactive-demo .orbit-demo .demo-search input::placeholder { color: #ae92ba; }
+.interactive-demo .orbit-demo .demo-tabs button { color: #a381b2; }
+.interactive-demo .orbit-demo .demo-tabs button.active { color: #8c54aa; }
+.interactive-demo .orbit-demo .task-title { color: #80538f; }
+.interactive-demo .orbit-demo .task-complete .task-title { color: #baa0c8; }
+.interactive-demo .signal-demo { --s-muted: #ac91c1; --s-soft: #8d719f; }
+.interactive-demo .signal-light { --s-muted: #91689e; --s-soft: #ac8eb9; }
+.interactive-demo .signal-light .signal-stat-grid > div > span { color: #956aa7; }
+.interactive-demo .form-store-hero p { color: #978069; }
+.interactive-demo .form-filters button { color: #ab9174; }
+.interactive-demo .form-filters button.active { color: #94734e; }
+.interactive-demo .form-product-info h5 { color: #907153; font-size: 12px; }
+.interactive-demo .form-product-info p { color: #aa8f73; font-size: 9px; }
+.interactive-demo .form-product-info > strong { color: #9b7854; font-size: 11px; }
+.interactive-demo .form-store-header { position: sticky; top: 0; z-index: 3; background: #fbf9f5; }
+
+@media (min-width: 1700px) {
+  .site-hero { height: 1060px; }
+  .hero-copy { bottom: 108px; }
+}
+
+@media (max-width: 899px) {
+  .site-hero { height: 965px; }
+  .hero-copy { bottom: 100px; }
+  .section-description { font-size: 13px; }
+}
+
+@media (max-width: 599px) {
+  .site-hero { height: 860px; }
+  .hero-portrait-wrap { width: 430px; top: 64px; }
+  .hero-copy { bottom: 100px; }
+  .hero-copy > p:not(.hero-copy-eyebrow) { font-size: 13px; line-height: 1.8; }
+  .hero-copy h2 { font-size: 33px; }
+  .scroll-cue { bottom: 32px; }
+  .about-copy > p:not(.eyebrow) { font-size: 14px; line-height: 1.9; }
+  .section-description { font-size: 13px; line-height: 1.85; }
+  .project-card-copy > p { font-size: 13px; line-height: 1.85; }
+  .project-tech-tags > span { font-size: 9px; }
+  .project-category-line { font-size: 9px; }
+  .project-concept-badge { font-size: 8px; }
+  .work-footnote p { font-size: 10px; }
+  .expertise-card > p { font-size: 13px; }
+  .expertise-tags > span { font-size: 9px; }
+  .process-grid p { font-size: 12px; line-height: 1.85; }
+  .developer-faq-item > button { font-size: 13px; }
+  .developer-faq-answer p { font-size: 12px; line-height: 1.85; }
+  .developer-contact-copy > p:not(.eyebrow):not(.contact-email-pending) { font-size: 14px; }
+  .contact-promise > span { font-size: 9px; }
+  .contact-email-pending { font-size: 10px; }
+  .project-enquiry-form label { font-size: 12px; }
+  .project-enquiry-form input,
+  .project-enquiry-form textarea { font-size: 13px; }
+  .enquiry-form-heading { font-size: 10px; }
+  .enquiry-form-heading small { font-size: 8px; }
+  .enquiry-form-note { font-size: 9px; }
+  .footer-links > a { font-size: 11px; }
+  .footer-connect > p { font-size: 10px; }
+  .footer-bottom { font-size: 8px; }
+  .project-overview-heading > p,
+  .project-overview-grid p { font-size: 13px; }
+  .project-overview-grid li { font-size: 12px; }
+  .project-overview-grid p.architecture-note { font-size: 10px; }
+  .project-demo-disclosure p { font-size: 11px; }
+  .project-demo-disclosure small { font-size: 9px; }
+  .prototype-note { font-size: 8px; }
+  .enquiry-draft > p:first-child { font-size: 12px; }
+  .enquiry-draft .draft-status { font-size: 10px; }
+  .interactive-demo .task-title { font-size: 10px; }
+  .interactive-demo .orbit-stat-grid p { font-size: 8px; }
+  .interactive-demo .orbit-stat-grid small { font-size: 6px; }
+  .interactive-demo .signal-page-table > div,
+  .interactive-demo .signal-page-table strong { font-size: 9px; }
+  .signal-chart text { font-size: 22px; }
+}
+
+@media (max-width: 359px) {
+  .hero-copy h2 { font-size: 29px; }
+  .hero-portrait-wrap { width: 405px; top: 70px; }
+  .hero-copy > p:not(.hero-copy-eyebrow) { max-width: 260px; font-size: 12px; }
+  .enquiry-form-heading small { max-width: 75px; text-align: right; line-height: 1.6; }
+}

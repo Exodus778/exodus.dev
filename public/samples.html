@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EXODUS UI direction samples</title>
+<style>
+@font-face{font-family:Manrope;src:url('/fonts/manrope-latin.woff2') format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:Europa;src:url('/fonts/EuropaGroteskSH_Bold-s.p.2s-doufcmy853.otf') format('opentype');font-weight:700;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#0b0810;color:#f2eef8;font-family:Manrope,Arial,sans-serif;font-weight:450;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-weight:650}
+p{margin:0;text-wrap:pretty}
+img{display:block;max-width:100%}
+
+/* sample chrome */
+.tag{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:14px 40px;background:#15101ff2;border-bottom:1px solid #ffffff14;backdrop-filter:blur(14px)}
+.tag b{font-size:13px;letter-spacing:-.02em}
+.tag span{color:#a28fb5;font-size:11px;line-height:1.6;max-width:720px}
+.tag i{font-style:normal;border:1px solid #a877e04d;border-radius:999px;padding:5px 11px;color:#c6a4ea;font-size:10px;font-weight:650;white-space:nowrap}
+.frame{border-bottom:1px solid #ffffff10}
+
+/* shared bits */
+.mark{width:34px;height:34px}
+.settype{font-family:Manrope;font-weight:800;font-size:16px;letter-spacing:.17em;color:#fff}
+.settype em{font-style:normal;color:#a98ae0}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 20px;
+  border:1px solid #ffffff14;border-radius:999px;background:#120d1aad;backdrop-filter:blur(18px)}
+.navlinks{display:flex;gap:26px;color:#aa9cba;font-size:12.5px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 22px;border-radius:999px;
+  font-size:12.5px;font-weight:650;letter-spacing:-.01em;border:1px solid transparent;white-space:nowrap}
+.btn-v{background:linear-gradient(125deg,#9f6cef,#7139d6);color:#fff;box-shadow:0 6px 24px #7a3fd440}
+.btn-w{background:#f4eefb;color:#241733}
+.btn-g{border-color:#ffffff24;color:#d9cce9}
+.btn.sm{height:38px;padding:0 16px;font-size:11.5px;gap:9px}
+.eyebrow{display:flex;align-items:center;gap:9px;color:#9b73bd;font-size:10.5px;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow s{text-decoration:none;width:5px;height:5px;border-radius:50%;background:#a371d6}
+
+/* ---------- A : editorial split ---------- */
+.A{position:relative;min-height:760px;overflow:hidden;padding:18px 40px 0;isolation:isolate;
+  background:radial-gradient(900px 620px at 76% 34%,#4e2a8426,transparent 70%),#0d0a13}
+.A .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center;max-width:1320px;margin:64px auto 0}
+.A .ghost{position:absolute;left:-14px;top:150px;z-index:0;font-family:Europa;font-size:230px;line-height:.82;
+  color:transparent;-webkit-text-stroke:1px #ffffff0f;pointer-events:none;letter-spacing:-.02em}
+.A h1{position:relative;z-index:2;font-family:Europa;font-size:98px;line-height:.92;letter-spacing:-.035em;text-transform:uppercase}
+.A h1 em{font-style:normal;display:block;color:transparent;-webkit-text-stroke:1.4px #b78ff0}
+.A .lead{position:relative;z-index:2;max-width:430px;margin-top:26px;color:#b0a2c2;font-size:15.5px;line-height:1.85;letter-spacing:-.015em}
+.A .cta{position:relative;z-index:2;display:flex;gap:14px;margin-top:32px}
+.A .meta{position:relative;z-index:2;display:flex;gap:28px;margin-top:40px;padding-top:22px;border-top:1px solid #ffffff12}
+.A .meta div b{display:block;font-size:19px;letter-spacing:-.03em}
+.A .meta div span{color:#8d7ba2;font-size:10.5px}
+.A .shot{position:relative}
+.A .shot img{width:100%;border-radius:18px;
+  mask-image:linear-gradient(to bottom,#000 72%,transparent 99%)}
+.A .glass{position:absolute;left:-44px;bottom:84px;width:220px;border:1px solid #ffffff1f;border-radius:13px;
+  background:#17101fdb;backdrop-filter:blur(16px);padding:13px 15px;box-shadow:0 20px 50px #0007}
+.A .glass b{font-size:11.5px}
+.A .glass p{margin-top:7px;color:#9d8bb2;font-size:9.5px;line-height:1.7}
+.A .row{display:flex;gap:7px;margin-top:11px}
+.A .row s{text-decoration:none;border:1px solid #ffffff1a;border-radius:5px;padding:4px 7px;color:#b79fd2;font-size:8.5px}
+
+/* ---------- B : refined cinematic ---------- */
+.B{position:relative;min-height:800px;overflow:hidden;text-align:center;padding:18px 40px 0;
+  background:radial-gradient(760px 520px at 50% 22%,#562f8f2e,transparent 68%),#0c0912}
+.B .kicker{display:inline-flex;align-items:center;gap:8px;margin-top:46px;border:1px solid #c49bf52e;
+  border-radius:999px;padding:8px 15px;color:#bca7d6;font-size:10.5px;font-weight:600}
+.B .kicker s{text-decoration:none;width:5px;height:5px;border-radius:50%;background:#b185ec;box-shadow:0 0 10px #a877e0}
+.B h1{margin-top:20px;font-family:Europa;font-size:132px;line-height:.86;letter-spacing:-.035em;text-transform:uppercase;
+  background:linear-gradient(to bottom,#fff 22%,#9b8bb0 94%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.B .stage{position:relative;height:430px;margin-top:-8px}
+.B .stage img{position:absolute;left:50%;top:6px;width:396px;transform:translateX(-50%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 53%,transparent 84%)}
+.B .scrim{position:absolute;left:50%;bottom:-40px;width:700px;height:240px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at center,#0c0912cc 30%,#0c091200 74%);pointer-events:none;z-index:3}
+.B .card{position:absolute;width:178px;border:1px solid #ffffff1c;border-radius:11px;background:#160f20c4;
+  backdrop-filter:blur(13px);padding:11px 13px;text-align:left;box-shadow:0 18px 44px #0006}
+.B .card b{font-size:10.5px}
+.B .card p{margin-top:6px;color:#9b89b0;font-size:8.5px;line-height:1.7}
+.B .c1{left:13%;top:30px;transform:rotate(-7deg)}
+.B .c2{right:13%;top:18px;transform:rotate(6deg)}
+.B .c3{left:18%;bottom:96px;transform:rotate(5deg)}
+.B .c4{right:18%;bottom:84px;transform:rotate(-5deg)}
+.B .bottom{position:relative;z-index:4;margin-top:-44px;padding-bottom:52px}
+.B .bottom h2{font-size:33px;line-height:1.26;letter-spacing:-.045em;font-weight:600}
+.B .bottom h2 em{font-style:normal;color:#b49bd0}
+.B .bottom p{max-width:420px;margin:15px auto 0;color:#a797bb;font-size:14px;line-height:1.8}
+.B .cta{display:flex;justify-content:center;gap:14px;margin-top:26px}
+
+/* ---------- C : type-led craft ---------- */
+.C{position:relative;min-height:760px;padding:18px 40px 0;overflow:hidden;
+  background:linear-gradient(170deg,#100b17,#0b0810 62%)}
+.C .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;max-width:1320px;margin:70px auto 0;align-items:start}
+.C h1{font-family:Manrope;font-weight:800;font-size:86px;line-height:1.0;letter-spacing:-.06em}
+.C h1 em{font-style:normal;color:#a177dd}
+.C .lead{max-width:470px;margin-top:24px;color:#ab9dbe;font-size:15.5px;line-height:1.85}
+.C .cta{display:flex;gap:14px;margin-top:30px}
+.C .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:52px;background:#ffffff12;border:1px solid #ffffff12;border-radius:12px;overflow:hidden}
+.C .strip div{background:#0e0a14;padding:18px 20px}
+.C .strip b{display:block;font-size:22px;letter-spacing:-.035em}
+.C .strip span{color:#8b7aa0;font-size:10px}
+.C .panel{border:1px solid #ffffff16;border-radius:16px;overflow:hidden;background:#120d1a}
+.C .panel .bar{display:flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-bottom:1px solid #ffffff12;color:#8f7ea6;font-size:9.5px}
+.C .panel .bar s{text-decoration:none;width:7px;height:7px;border-radius:50%;background:#3b2b4d}
+.C .panel img{width:100%}
+.C .panel .cap{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;color:#9c8ab2;font-size:10px}
+
+/* ---------- D : project card comparison ---------- */
+.D{padding:40px;background:#0d0a13}
+.D .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1240px;margin:0 auto}
+.D .lbl{display:flex;align-items:center;gap:9px;margin-bottom:13px;font-size:11px;font-weight:650}
+.D .bad{color:#d98fa8}.D .good{color:#8fd9b0}
+.D .card{border:1px solid #ffffff14;border-radius:16px;overflow:hidden;background:#120d1a}
+.D .mush{height:230px;background:#efeaf5;position:relative;overflow:hidden}
+.D .mush .mini{position:absolute;top:0;left:0;width:880px;transform:scale(.42);transform-origin:top left;
+  font-size:7px;color:#5c4c6b;padding:14px}
+.D .mush .mini .r{height:9px;background:#dcd3e6;border-radius:3px;margin-bottom:7px}
+.D .mush .mini .r:nth-child(2n){width:62%}
+.D .mush .mini .r:nth-child(3n){width:84%}
+.D .cover{height:230px;position:relative;overflow:hidden;
+  background:radial-gradient(520px 300px at 72% 24%,#6b3bb52e,transparent 68%),linear-gradient(150deg,#1a1226,#120c1b)}
+.D .cover .sym{position:absolute;right:26px;bottom:22px;width:104px;opacity:.14}
+.D .cover h4{position:absolute;left:26px;top:24px;font-size:26px;letter-spacing:-.045em;font-weight:650}
+.D .cover .sub{position:absolute;left:26px;top:60px;color:#a287c2;font-size:11px}
+.D .cover .chips{position:absolute;left:26px;bottom:24px;display:flex;gap:7px}
+.D .cover .chips s{text-decoration:none;border:1px solid #ffffff1f;border-radius:6px;padding:6px 9px;color:#bca5d8;font-size:9.5px;background:#ffffff08}
+.D .body{padding:20px 22px}
+.D .body h3{font-size:21px;letter-spacing:-.04em}
+.D .body p{margin-top:9px;color:#9c8bb0;font-size:12.5px;line-height:1.8}
+
+/* ---------- E : theme banding ---------- */
+.E{padding:40px;background:#0d0a13}
+.E .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1240px;margin:0 auto}
+.E .lbl{display:flex;align-items:center;gap:9px;margin-bottom:13px;font-size:11px;font-weight:650}
+.E .stack{border:1px solid #ffffff14;border-radius:14px;overflow:hidden}
+.E .band{padding:20px 22px;font-size:11px}
+.E .band b{display:block;font-size:14px;letter-spacing:-.03em;margin-bottom:5px}
+.E .dark{background:#120d1a;color:#9d8cb3}.E .dark b{color:#f0eaf8}
+.E .lite{background:#f6f3fa;color:#7b6b89}.E .lite b{color:#241a30}
+.E .e1{background:#110c19}.E .e2{background:#15101e}.E .e3{background:#191327}
+</style>
+</head>
+<body>
+
+<div class="tag"><b>Direction A — Editorial split</b><span>Headline fully legible. Portrait anchors the right. Value proposition and CTAs sit above the fold. Calm, confident, studio-grade.</span><i>recommended</i></div>
+<section class="A frame">
+  <div class="nav" style="max-width:1320px;margin:0 auto">
+    <span style="display:flex;align-items:center;gap:11px"><img class="mark" src="/images/developer/exodus-mark-128.webp" alt=""><span class="settype">EX<em>ODUS</em></span></span>
+    <span class="navlinks"><a style="color:#fff;text-decoration:none">Work</a><a style="color:inherit;text-decoration:none">About</a><a style="color:inherit;text-decoration:none">Expertise</a><a style="color:inherit;text-decoration:none">Contact</a></span>
+    <span class="btn btn-v sm">Let's talk</span>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="ghost">FULL<br>STACK</div>
+      <div class="eyebrow" style="position:relative;z-index:2"><s></s>Full stack web developer</div>
+      <h1 style="margin-top:20px">Full<br>Stack<em>Developer</em></h1>
+      <p class="lead">I build considered interfaces and the systems underneath them. React and TypeScript on the surface, Node and PostgreSQL behind it.</p>
+      <div class="cta"><span class="btn btn-w">Explore my work</span><span class="btn btn-g">Start a conversation</span></div>
+      <div class="meta">
+        <div><b>Interfaces</b><span>React · TypeScript</span></div>
+        <div><b>Systems</b><span>Node · APIs</span></div>
+        <div><b>Data</b><span>PostgreSQL</span></div>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="/images/developer/exodus-portrait-violet.webp" alt="">
+      <div class="glass"><b>A connected stack</b><p>Interface, application and data, designed as one system.</p><div class="row"><s>React</s><s>Node</s><s>SQL</s></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="tag"><b>Direction B — Refined cinematic</b><span>Keeps your current drama, but the headline now sits above the portrait instead of behind it, and the floating panels are actually visible.</span><i>closest to current</i></div>
+<section class="B frame">
+  <div class="nav" style="max-width:1320px;margin:0 auto">
+    <span style="display:flex;align-items:center;gap:11px"><img class="mark" src="/images/developer/exodus-mark-128.webp" alt=""><span class="settype">EX<em>ODUS</em></span></span>
+    <span class="navlinks"><a style="color:#fff;text-decoration:none">Work</a><a style="color:inherit;text-decoration:none">About</a><a style="color:inherit;text-decoration:none">Expertise</a><a style="color:inherit;text-decoration:none">Contact</a></span>
+    <span class="btn btn-v sm">Let's talk</span>
+  </div>
+  <div class="kicker"><s></s>Full stack web developer</div>
+  <h1>Full Stack</h1>
+  <div class="stage">
+    <img src="/images/developer/exodus-portrait-violet.webp" alt="">
+    <div class="card c1"><b>Interface</b><p>React and TypeScript, built for clarity.</p></div>
+    <div class="card c2"><b>Application</b><p>Node services and clean API design.</p></div>
+    <div class="card c3"><b>Data</b><p>PostgreSQL schemas that scale.</p></div>
+    <div class="card c4"><b>Delivery</b><p>Tested, measured and deployed.</p></div>
+    <div class="scrim"></div>
+  </div>
+  <div class="bottom">
+    <h2>Thoughtful websites.<br><em>Complete experiences.</em></h2>
+    <p>I connect considered interfaces with the systems that make them work.</p>
+    <div class="cta"><span class="btn btn-w">Explore my work</span><span class="btn btn-g">Start a conversation</span></div>
+  </div>
+</section>
+
+<div class="tag"><b>Direction C — Type-led craft</b><span>Typography carries the page. Portrait becomes a framed artifact rather than the backdrop. Most restrained and most "senior engineer".</span><i>most minimal</i></div>
+<section class="C frame">
+  <div class="nav" style="max-width:1320px;margin:0 auto">
+    <span style="display:flex;align-items:center;gap:11px"><img class="mark" src="/images/developer/exodus-mark-128.webp" alt=""><span class="settype">EX<em>ODUS</em></span></span>
+    <span class="navlinks"><a style="color:#fff;text-decoration:none">Work</a><a style="color:inherit;text-decoration:none">About</a><a style="color:inherit;text-decoration:none">Expertise</a><a style="color:inherit;text-decoration:none">Contact</a></span>
+    <span class="btn btn-v sm">Let's talk</span>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><s></s>Full stack web developer</div>
+      <h1 style="margin-top:22px">Thoughtful<br>websites.<br><em>Complete<br>experiences.</em></h1>
+      <p class="lead">Interfaces that feel effortless, and the application logic and data design that hold them up.</p>
+      <div class="cta"><span class="btn btn-v">Explore my work</span><span class="btn btn-g">Start a conversation</span></div>
+      <div class="strip">
+        <div><b>Interface</b><span>React · TypeScript</span></div>
+        <div><b>Application</b><span>Node · REST</span></div>
+        <div><b>Data</b><span>PostgreSQL</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="bar"><s></s><s></s><s></s><span style="margin-left:6px">exodus.dev</span></div>
+      <img src="/images/developer/exodus-portrait-violet.webp" alt="">
+      <div class="cap"><span>Available for new work</span><span style="color:#a278d8">→</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="tag"><b>Project cards — the readability fix</b><span>Left is the current approach: a full app UI scaled to roughly 42%, which turns 8px chrome into 3px noise. Right keeps the live UI inside the modal and shows a branded cover on the card.</span><i>high impact</i></div>
+<section class="D frame">
+  <div class="two">
+    <div>
+      <div class="lbl bad">● Current — scaled app screenshot</div>
+      <div class="card">
+        <div class="mush"><div class="mini">
+          <div class="r"></div><div class="r"></div><div class="r"></div><div class="r"></div><div class="r"></div>
+          <div class="r"></div><div class="r"></div><div class="r"></div><div class="r"></div><div class="r"></div>
+          <div class="r"></div><div class="r"></div><div class="r"></div><div class="r"></div><div class="r"></div>
+        </div></div>
+        <div class="body"><h3>Orbit Workspace</h3><p>Detail is unreadable at card size, so the card communicates nothing.</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="lbl good">● Proposed — branded cover</div>
+      <div class="card">
+        <div class="cover">
+          <h4>Orbit Workspace</h4><div class="sub">Productivity platform</div>
+          <img class="sym" src="/images/developer/exodus-mark-320.webp" alt="">
+          <div class="chips"><s>React</s><s>Stateful UI</s><s>Product design</s></div>
+        </div>
+        <div class="body"><h3>Orbit Workspace</h3><p>Reads instantly. The full interactive UI still opens in the modal.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tag"><b>Page rhythm — stop the zebra striping</b><span>Your page currently flips between light and dark four times. Depth through elevation reads as one designed product instead of stitched templates.</span><i>biggest structural win</i></div>
+<section class="E">
+  <div class="two">
+    <div>
+      <div class="lbl bad">● Current — 4 hard theme flips</div>
+      <div class="stack">
+        <div class="band dark"><b>Hero</b>dark</div>
+        <div class="band lite"><b>About</b>light</div>
+        <div class="band lite"><b>Work</b>light</div>
+        <div class="band dark"><b>Expertise</b>dark</div>
+        <div class="band lite"><b>Process</b>light</div>
+        <div class="band dark"><b>Contact</b>dark</div>
+      </div>
+    </div>
+    <div>
+      <div class="lbl good">● Proposed — one theme, layered depth</div>
+      <div class="stack">
+        <div class="band dark e1"><b>Hero</b>base</div>
+        <div class="band dark e2"><b>About</b>elevation 1</div>
+        <div class="band dark e1"><b>Work</b>base</div>
+        <div class="band dark e3"><b>Expertise</b>elevation 2</div>
+        <div class="band dark e1"><b>Process</b>base</div>
+        <div class="band dark e2"><b>Contact</b>elevation 1</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

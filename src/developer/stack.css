@@ -1,0 +1,211 @@
+@property --lit {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.techstack {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 104px 0 100px;
+  background:
+    radial-gradient(900px 500px at 18% 0%, #4b2a8418, transparent 62%),
+    #100c17;
+  border-top: 1px solid #ffffff0b;
+}
+
+/* ambient field ------------------------------------------------------------ */
+.ts-aurora {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(80px);
+  opacity: 0.42;
+}
+
+.ts-aurora > i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.ts-aurora > i:nth-child(1) {
+  top: 4%;
+  left: 2%;
+  width: 46%;
+  height: 52%;
+  background: radial-gradient(circle, #7b3fd6a8, transparent 68%);
+}
+
+.ts-aurora > i:nth-child(2) {
+  right: 4%;
+  bottom: 2%;
+  width: 42%;
+  height: 56%;
+  background: radial-gradient(circle, #5a2fa88f, transparent 70%);
+}
+
+.ts-aurora > i:nth-child(3) {
+  top: 30%;
+  left: 38%;
+  width: 34%;
+  height: 40%;
+  background: radial-gradient(circle, #a874f06b, transparent 72%);
+}
+
+.ts-field {
+  position: relative;
+  z-index: 1;
+  perspective: 1100px;
+}
+
+/* connection overlay ------------------------------------------------------- */
+.ts-links {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ts-link {
+  stroke: #ffffff2b;
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.ts-node {
+  fill: #c9a6ff;
+  opacity: .55;
+  filter: drop-shadow(0 0 4px #a06ce0cc);
+}
+
+.ts-packet {
+  stroke: #d4b4ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 7px #b98dfa);
+}
+
+/* a single pass of light across the grid */
+.ts-beam {
+  position: absolute;
+  top: 0;
+  left: -6%;
+  z-index: 0;
+  width: 112%;
+  height: 38%;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, #b98dfa14 42%, #cfaaff1f 52%, transparent);
+  will-change: transform;
+}
+
+/* tiles -------------------------------------------------------------------- */
+.ts-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+
+.ts-tile {
+  --lit: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 20px 18px 18px;
+  border: 1px solid #ffffff14;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #1a1326, #130e1d);
+  transform-style: preserve-3d;
+  transition: border-color .3s;
+  will-change: transform;
+}
+
+/* the sweep, the beam and hover share one lit state, so the glow always
+   matches the mark it belongs to */
+.ts-tile::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: calc(var(--lit) * .9);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 42%, transparent),
+              0 12px 34px color-mix(in srgb, var(--brand) 26%, transparent);
+  transition: opacity .3s;
+}
+
+.ts-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  border: 1px solid #ffffff12;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--brand) calc(var(--lit) * 14%), #ffffff06);
+  transition: background .3s;
+}
+
+.ts-mark > svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--brand);
+  opacity: calc(.84 + var(--lit) * .16);
+  filter: saturate(calc(.88 + var(--lit) * .32))
+          brightness(calc(1 + var(--lit) * .12))
+          drop-shadow(0 0 calc(var(--lit) * 10px) color-mix(in srgb, var(--brand) 60%, transparent));
+  transition: opacity .3s, filter .3s;
+}
+
+.ts-tile > b {
+  color: #efe8f8;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.4;
+}
+
+.ts-tile > small {
+  color: #9b86b0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ts-tile:hover { border-color: color-mix(in srgb, var(--brand) 34%, transparent); }
+}
+
+@media (max-width: 1099px) { .ts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 859px)  { .ts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+@media (max-width: 599px) {
+  .techstack { padding: 74px 0 72px; }
+  .ts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ts-tile { padding: 16px 14px 15px; border-radius: 12px; }
+  .ts-mark { width: 38px; height: 38px; margin-bottom: 11px; }
+  .ts-mark > svg { width: 19px; height: 19px; }
+  .ts-tile > b { font-size: 13px; }
+  .ts-tile > small { font-size: 10px; }
+  .ts-aurora { filter: blur(52px); opacity: .45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-tile { --lit: .5; transition: none; will-change: auto; }
+  .ts-tile::after { transition: none; }
+  .ts-aurora > i { will-change: auto; }
+  .ts-beam, .ts-packet { display: none; }
+  .ts-node { opacity: .5; }
+}

@@ -1,0 +1,156 @@
+/* Hero cards sit on fixed left/right rails so they never pass behind the
+   portrait. Width shrinks on wide screens where there is room beside the
+   subject, and grows on small screens where legibility matters more. */
+.hero-cards {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  --hc-w: 148px;
+  --hc-rail: clamp(18px, 4vw, 88px);
+  --hc-t0: 188px;
+  --hc-t1: 366px;
+  --hc-t2: 544px;
+  --hc-ink: #c9adf2;
+  --hc-dim: #6d4f92;
+  --hc-fade: 1;
+}
+
+.hero-card {
+  position: absolute;
+  width: var(--hc-w);
+  overflow: hidden;
+  border: 1px solid #ffffff1c;
+  border-radius: 13px;
+  background: linear-gradient(148deg, #1d1429e8, #130e1dd6);
+  box-shadow: 0 18px 46px #00000059, inset 0 1px 0 #ffffff12;
+  backdrop-filter: blur(15px);
+  opacity: var(--hc-fade);
+  will-change: transform, opacity;
+}
+
+.side-l { left: var(--hc-rail); }
+.side-r { right: var(--hc-rail); }
+.row-0 { top: var(--hc-t0); }
+.row-1 { top: var(--hc-t1); }
+.row-2 { top: var(--hc-t2); }
+
+.hero-card > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 27px;
+  padding: 0 10px;
+  border-bottom: 1px solid #ffffff12;
+  color: rgba(255, 255, 255, .72);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hc-dotrow { display: inline-flex; gap: 3.5px; }
+.hc-dotrow > i { width: 4px; height: 4px; border-radius: 50%; background: #ffffff1f; }
+.hc-dotrow > i:first-child { background: #a578db; }
+
+.hero-card > .hc-art { display: block; width: 100%; height: auto; padding: 11px 11px 4px; }
+
+.hero-card > footer {
+  padding: 2px 11px 11px;
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+
+/* glyph language ---------------------------------------------------------- */
+.hc-art { overflow: visible; }
+.hc-node { fill: #7d4fb8; opacity: 0.55; }
+.hc-n0 { fill: #9a63d8; opacity: 0.8; }
+.hc-wire { fill: none; stroke: var(--hc-dim); stroke-width: 1.6; stroke-linecap: round; }
+.hc-brace { fill: none; stroke: var(--hc-ink); stroke-width: 2.1; stroke-linecap: round; opacity: 0.75; }
+.hc-bar { fill: var(--hc-dim); opacity: 0.62; }
+.hc-b0 { fill: var(--hc-ink); opacity: 0.85; }
+.hc-grid { stroke: #ffffff12; stroke-width: 1; stroke-dasharray: 3 5; }
+.hc-pulse {
+  fill: none;
+  stroke: var(--hc-ink);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px #9a63d877);
+}
+.hc-row rect:first-child { fill: #ffffff07; stroke: #ffffff12; stroke-width: 1; }
+.hc-row circle { fill: #9a63d8; opacity: 0.75; }
+.hc-cell { fill: var(--hc-dim); opacity: 0.7; }
+.hc-r1 .hc-cell { fill: var(--hc-ink); opacity: 0.6; }
+.hc-track { fill: none; stroke: #ffffff14; stroke-width: 5; }
+.hc-ring {
+  fill: none;
+  stroke: #a06ce0;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 119;
+  stroke-dashoffset: 119;
+  transform: rotate(-90deg);
+  transform-origin: 28px 28px;
+  filter: drop-shadow(0 0 6px #8b4fd066);
+}
+.hc-dot { fill: var(--hc-dim); }
+.hc-d2, .hc-d3 { fill: #a06ce0; }
+
+/* responsive rails -------------------------------------------------------- */
+@media (max-width: 1099px) {
+  .hero-cards { --hc-w: 126px; --hc-rail: 14px; --hc-t0: 196px; --hc-t1: 372px; }
+  .hero-card.row-2 { display: none; }
+}
+
+@media (max-width: 899px) {
+  .hero-cards { --hc-w: 138px; --hc-rail: 8px; --hc-t0: 206px; --hc-t1: 396px; --hc-fade: 0.84; }
+}
+
+@media (max-width: 719px) {
+  .hero-cards { --hc-w: 138px; --hc-rail: 4px; --hc-t0: 214px; --hc-t1: 408px; --hc-fade: 0.7; }
+}
+
+/* Phone widths keep three cards floating around the portrait: Safety on the
+   left, Application and Data on the right. The portrait gives back a little
+   width here so both rails still clear the subject's masked core, which the
+   radial mask holds to the middle 58% of the frame. */
+@media (max-width: 599px) {
+  /* The radial mask holds the subject to the middle 58% of the frame, so the
+     clear gutter each side is 50vw minus 29% of the portrait width. Solving
+     that for a constant 100px gutter fits an 84px card on a positive rail at
+     every phone size, so nothing is clipped by the viewport edge. The
+     portrait now also fits on screen, which the old fixed 430px never did. */
+  .hero-portrait-wrap { width: clamp(240px, calc(172.4vw - 345px), 430px); }
+
+  .hero-cards {
+    --hc-w: 84px;
+    --hc-rail: 4px;
+    --hc-fade: 0.92;
+  }
+
+  .hero-card { display: none; border-radius: 11px; }
+  .hero-card.ph-1,
+  .hero-card.ph-2,
+  .hero-card.ph-3 { display: block; }
+
+  .hero-card.ph-1 { left: var(--hc-rail); right: auto; top: 214px; }
+  .hero-card.ph-2 { right: var(--hc-rail); left: auto; top: 118px; }
+  .hero-card.ph-3 { right: var(--hc-rail); left: auto; top: 352px; }
+
+  .hero-card > header { height: 22px; gap: 6px; padding: 0 8px; font-size: 7.5px; }
+  .hero-card > .hc-art { padding: 8px 8px 3px; }
+  .hero-card > footer { padding: 1px 8px 8px; font-size: 8px; }
+}
+
+@media (max-width: 359px) {
+  .hero-cards { --hc-w: 76px; --hc-rail: 4px; }
+  .hero-card.ph-1 { top: 206px; }
+  .hero-card.ph-2 { top: 114px; }
+  .hero-card.ph-3 { top: 334px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-card { will-change: auto; }
+}

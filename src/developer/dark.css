@@ -1,0 +1,935 @@
+/* Unified dark theme.
+   The about, work and process sections were the last light surfaces on the
+   page. They now run on the same purple graded dark palette as the hero,
+   stack and contact sections, so the page reads as one continuous piece.
+
+   Deliberately NOT darkened: the product mockups inside .browser-frame and
+   .demo-scene. Those are simulated application UIs shown on a laptop style
+   frame, and a light product UI is the honest thing to render there. They
+   sit on dark cards, which is what gives them their screenshot quality. */
+
+.light-section {
+  position: relative;
+  background: transparent;
+  color: var(--text);
+  color-scheme: dark;
+}
+
+/* section bases ------------------------------------------------------------ */
+.work-section {
+  background:
+    radial-gradient(820px 460px at 12% 0%, #542d9021, transparent 62%),
+    #0c0911;
+  border-top: 1px solid #ffffff0b;
+}
+
+.process-section {
+  background:
+    radial-gradient(760px 440px at 88% 4%, #4e2a8a1c, transparent 62%),
+    #100b17;
+  border-top: 1px solid #ffffff0b;
+}
+
+/* shared type -------------------------------------------------------------- */
+.light-section .eyebrow { color: #b58dcc; }
+.light-section .section-intro h2 > span,
+.light-section .about-copy h2 > span { color: #a692b8; }
+
+.about-copy > p:not(.eyebrow) { color: #b2a0bf; }
+
+.light-section .inline-link { color: #c49df0; }
+.light-section .inline-link:hover,
+.light-section .text-button:hover { color: #dcc2ff; }
+
+/* about: identity ---------------------------------------------------------- */
+.about-identity { border-top: 1px solid #ffffff14; }
+
+.about-identity > img {
+  border: 2px solid #ffffff1f;
+  box-shadow: 0 4px 18px #00000066;
+}
+
+.about-identity strong { color: #ece4f5; }
+.about-identity div > span { color: #9b86b0; }
+
+/* about: engineering card -------------------------------------------------- */
+.engineering-card {
+  border: 1px solid #ffffff14;
+  background: linear-gradient(152deg, #1a1326, #120d1b);
+  box-shadow: 0 28px 70px #00000066, inset 0 1px 0 #ffffff0f;
+}
+
+.engineering-card-top {
+  border-bottom: 1px solid #ffffff10;
+  color: #9b86b0;
+}
+
+.engineering-card-top .window-dots i { background: #ffffff1f; }
+.engineering-card-top .window-dots i:first-child { background: #a578db; }
+
+.engineering-card-heading p { color: #a08cb0; }
+
+.engineering-spark {
+  border: 1px solid #ffffff14;
+  background: #ffffff08;
+  color: #c49df0;
+}
+
+.engineering-card-footer {
+  border-top: 1px solid #ffffff10;
+  color: #9b86b0;
+}
+
+.engineering-card-footer i { background: #a06ce0; }
+
+/* about: architecture flow -------------------------------------------------- */
+.architecture-node {
+  border: 1px solid #ffffff12;
+  background: #ffffff05;
+}
+
+.architecture-node + .architecture-node::before { background: #ffffff1f; }
+
+.architecture-node-icon {
+  border: 1px solid #ffffff14;
+  background: #a06ce014;
+  color: #c09aee;
+}
+
+.architecture-node p { color: #9b86b0; }
+.architecture-node-tools { color: #9077a3; }
+
+.architecture-node-status {
+  border: 1px solid #a06ce05c;
+  color: #bb93ec;
+}
+
+/* work: toolbar ------------------------------------------------------------ */
+.project-filters {
+  border: 1px solid #ffffff12;
+  background: #ffffff06;
+}
+
+.project-filters button { color: #9b86b0; }
+
+.project-filters button:hover { color: #d4c0e8; }
+
+.project-filters button.active {
+  border-color: #a06ce03d;
+  background: linear-gradient(140deg, #2a1c3d, #1d1429);
+  color: #ead9ff;
+  box-shadow: 0 2px 14px #00000059;
+}
+
+.project-filters button > span { background: #ffffff12; }
+.project-filters button.active > span { background: #a06ce030; }
+
+.work-toolbar > p { color: #9077a3; }
+.work-toolbar > p > span { background: #a06ce0; }
+
+/* work: project cards ------------------------------------------------------ */
+.project-card {
+  border: 1px solid #ffffff14;
+  background: linear-gradient(152deg, #1a1326, #120d1b);
+  box-shadow: 0 22px 56px #00000059;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: #a06ce047;
+    box-shadow: 0 30px 72px #00000073, 0 0 0 1px #a06ce01f;
+  }
+}
+
+/* the mockup itself stays light; only its surround goes dark */
+.project-visual { background: #141021; }
+
+.project-cover-button:hover,
+.project-cover-button:focus-visible { background: #0c0714a6; }
+
+.project-cover-button > span {
+  border: 1px solid #ffffff1f;
+  background: #1b1329f2;
+  color: #ead9ff;
+  box-shadow: 0 10px 34px #00000080;
+}
+
+.project-concept-badge {
+  border: 1px solid #ffffff1a;
+  background: #130e1de6;
+  color: #b89ed0;
+  box-shadow: 0 3px 14px #00000066;
+}
+
+.project-category-line { color: #b78fd8; }
+.project-category-line small { color: #8a749b; }
+
+.project-open-icon {
+  border: 1px solid #ffffff1a;
+  color: #c09aee;
+}
+
+.project-open-icon:hover {
+  border-color: transparent;
+  background: linear-gradient(125deg, #9f6cef, #723bd5);
+  color: #fff;
+}
+
+.project-card-copy > p { color: #a596b3; }
+
+.project-tech-tags > span {
+  border: 1px solid #ffffff12;
+  background: #ffffff05;
+  color: #a78cbb;
+}
+
+.project-card-bottom > .text-button { color: #c49df0; }
+
+.work-footnote { color: #8c7a9b; }
+.work-footnote > svg { color: #a06ce0; }
+
+/* process ------------------------------------------------------------------ */
+.process-grid article { border-top: 1px solid #ffffff14; }
+
+.process-number {
+  border: 1px solid #ffffff1a;
+  background: #ffffff06;
+  color: #ffffff;
+}
+
+.process-grid p { color: #a596b3; }
+
+.developer-faq { border-top: 1px solid #ffffff12; }
+.developer-faq h3 > span { color: #a692b8; }
+
+.developer-faq-item { border-bottom: 1px solid #ffffff12; }
+.developer-faq-item:first-child { border-top: 1px solid #ffffff12; }
+
+.developer-faq-item > button { color: #e4daf0; }
+.developer-faq-item > button:hover { color: #fff; }
+.developer-faq-item > button > svg { color: #b98dfa; }
+.developer-faq-answer p { color: #a192b0; }
+
+/* shared controls on dark -------------------------------------------------- */
+.light-section .icon-button,
+.site-dialog .icon-button {
+  border: 1px solid #ffffff1a;
+  background: #ffffff08;
+  color: #c3aed6;
+}
+
+.light-section .icon-button:hover,
+.site-dialog .icon-button:hover {
+  background: #a06ce024;
+  color: #e3d1f7;
+}
+
+.light-section .button-outline,
+.site-dialog .button-outline {
+  border-color: #ffffff24;
+  color: #d8c8e8;
+}
+
+.site-dialog .button-dark {
+  background: linear-gradient(125deg, #9f6cef, #723bd5);
+  color: #fff;
+}
+
+.site-dialog .button-dark:hover { background: linear-gradient(125deg, #ac7df3, #7f47e2); }
+
+/* project dialog ----------------------------------------------------------- */
+.site-dialog {
+  color: var(--text);
+  color-scheme: dark;
+}
+
+.dialog-panel {
+  border: 1px solid #ffffff1a;
+  background: #0f0b16;
+  box-shadow: 0 40px 140px #000000a6;
+}
+
+.dialog-top {
+  border-bottom: 1px solid #ffffff12;
+  background: #0f0b16f2;
+}
+
+.project-dialog-nav {
+  border-bottom: 1px solid #ffffff12;
+  background: #130e1df2;
+}
+
+.project-dialog-nav > p { color: #b78fd8; }
+.project-dialog-nav > p > span { background: #a06ce0; }
+
+.project-dialog-nav [role=tablist] {
+  border: 1px solid #ffffff12;
+  background: #ffffff06;
+}
+
+.project-dialog-nav [role=tab] { color: #9b86b0; }
+.project-dialog-nav [role=tab]:hover { color: #d4c0e8; }
+
+.project-dialog-nav [aria-selected=true] {
+  border-color: #a06ce03d;
+  background: linear-gradient(140deg, #2a1c3d, #1d1429);
+  color: #ead9ff;
+  box-shadow: 0 2px 14px #00000059;
+}
+
+.project-overview-heading > p,
+.project-overview-grid p { color: #a596b3; }
+
+.project-overview-grid { border-top: 1px solid #ffffff12; }
+.project-overview-grid li { color: #a78cbb; }
+.project-overview-grid li > svg { color: #a06ce0; }
+.project-overview-grid p.architecture-note { color: #897a99; }
+
+.case-label { color: #b78fd8; }
+
+.project-demo-disclosure {
+  border: 1px solid #ffffff14;
+  background: linear-gradient(145deg, #1b1429, #140e1f);
+}
+
+.project-demo-disclosure svg { color: #b98dfa; }
+.project-demo-disclosure p { color: #a596b3; }
+.project-demo-disclosure small { color: #897a99; }
+
+.project-prototype { background: #0c0911; }
+
+.prototype-note { color: #8c7a9b; }
+.prototype-note > span { background: #a06ce0; }
+
+/* enquiry draft dialog ------------------------------------------------------ */
+.enquiry-draft > p:first-child { color: #a596b3; }
+
+.enquiry-draft > textarea {
+  border: 1px solid #ffffff14;
+  background: #130e1d;
+  color: #cdb8e4;
+}
+
+.enquiry-draft .draft-status { color: #9b86b0; }
+
+/* targets list in the project overview -------------------------------------- */
+.project-targets { margin-bottom: 24px; }
+
+.project-targets li > svg { color: #8ddba6; }
+
+/* =========================================================================
+   Black Color Mix (#030303 & #050505) from exodus-portfolio-nine
+   Adopted from reference: pitch deep-black #030303 base with subtle #050505
+   alternating section depth, ultra-fine white/10 borders, and subtle purple
+   ambient lighting preserving the purple brand theme.
+   ========================================================================= */
+
+html, body {
+  background: #030303;
+  color: #ffffff;
+}
+
+.site-hero {
+  background-color: #030303;
+}
+
+.about-section {
+  background-color: #030303;
+  background-image: radial-gradient(780px 420px at 78% 4%, rgba(132, 80, 237, .10), transparent 64%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.work-section {
+  background-color: #030303;
+  background-image: radial-gradient(860px 460px at 10% 0%, rgba(132, 80, 237, .10), transparent 62%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.expertise-section {
+  background-color: #050505;
+  background-image: radial-gradient(760px 440px at 92% 8%, rgba(132, 80, 237, .11), transparent 60%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.techstack {
+  background-color: #030303;
+  background-image: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.process-section {
+  background-color: #050505;
+  background-image: radial-gradient(760px 440px at 6% 6%, rgba(132, 80, 237, .10), transparent 62%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.developer-contact {
+  background-color: #030303;
+  background-image: radial-gradient(820px 480px at 86% 10%, rgba(132, 80, 237, .11), transparent 62%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.developer-footer {
+  background: #030303;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 56px 0 44px;
+}
+
+/* panels & cards elevated on #030303 / #050505 */
+.engineering-card,
+.project-card,
+.project-enquiry-form,
+.expertise-card {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: linear-gradient(152deg, #0f0f0f, #060606);
+}
+
+.architecture-node,
+.project-tech-tags > span,
+.expertise-tags > span,
+.project-filters,
+.stack-chip {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.project-visual { background: #080808; }
+.project-prototype { background: #060606; }
+.dialog-panel { background: #080808; border-color: rgba(255, 255, 255, 0.12); }
+.dialog-top { background: rgba(8, 8, 8, 0.95); border-color: rgba(255, 255, 255, 0.08); }
+.project-dialog-nav { background: rgba(12, 12, 12, 0.95); border-color: rgba(255, 255, 255, 0.08); }
+
+.project-enquiry-form input,
+.project-enquiry-form textarea {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #080808;
+}
+
+/* aurora on #030303 */
+.techstack .ts-aurora { opacity: .2; }
+
+/* =========================================================================
+   Footer Styling Format from exodus-portfolio-nine
+   py-12 layout, tracking-[0.8em] uppercase italic copyright,
+   tracking-[0.3em] uppercase bold links in zinc-500 with brand hover.
+   ========================================================================= */
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.footer-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+/* =========================================================================
+   Floating White Social Icons (GitHub, Twitter, TikTok)
+   ========================================================================= */
+.footer-floating-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.floating-social-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), 0 0 14px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+              background 0.3s,
+              border-color 0.3s,
+              box-shadow 0.3s;
+  animation: float-social 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes float-social {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.floating-social-btn .social-icon-svg {
+  width: 19px;
+  height: 19px;
+  fill: #ffffff;
+  transition: fill 0.25s, transform 0.25s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .floating-social-btn:hover {
+    transform: translateY(-9px) scale(1.08);
+    background: #ffffff;
+    border-color: #ffffff;
+    box-shadow: 0 16px 36px rgba(255, 255, 255, 0.35), 0 0 20px rgba(255, 255, 255, 0.4);
+  }
+  .floating-social-btn:hover .social-icon-svg {
+    fill: #000000;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-social-btn {
+    animation: none;
+  }
+}
+
+.footer-brand .brand-lockup {
+  height: 28px;
+  width: auto;
+  opacity: 0.8;
+  transition: opacity 0.25s;
+}
+
+.footer-brand:hover .brand-lockup {
+  opacity: 1;
+}
+
+.footer-bar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer-copyright {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8em;
+  text-transform: uppercase;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.35);
+  order: 1;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  order: 2;
+}
+
+.footer-links a {
+  color: #71717a;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #a477f5;
+}
+
+@media (max-width: 768px) {
+  .footer-bar {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  .footer-top-row {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+  }
+  .footer-copyright {
+    order: 2;
+  }
+  .footer-links {
+    order: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+}
+
+/* contrast repairs on the neutral surfaces ---------------------------------------------- */
+.footer-message > p { color: #9f80b0; }
+.footer-links > span,
+.footer-connect > span { color: #a37db4; }
+.footer-connect > p { color: #a27eb2; }
+.footer-connect > div { color: #a77bb8; }
+.footer-bottom { color: #a87cb2; }
+.enquiry-form-note { color: #a27faf; }
+.enquiry-form-heading small { color: #9f81aa; }
+.project-enquiry-form input::placeholder,
+.project-enquiry-form textarea::placeholder { color: #9f81a9; }
+
+/* =========================================================================
+   Pure white typography
+   Hierarchy is carried by white at varying alpha instead of purple tints, so
+   every glyph stays a pure white hue while headings still outrank body copy.
+   Purple is kept only for accents that are not type: eyebrow dots, icons,
+   focus rings and hover states.
+   ========================================================================= */
+
+:root { --text: #ffffff; --muted: rgba(255, 255, 255, .72); }
+body { color: #ffffff; }
+
+/* header and hero */
+.desktop-navigation > a { color: rgba(255, 255, 255, .78); }
+.mobile-menu-label { color: rgba(255, 255, 255, .72); }
+.mobile-navigation small { color: rgba(255, 255, 255, .6); }
+.mobile-navigation > p { color: rgba(255, 255, 255, .66); }
+.hero-kicker { color: #ffffff; }
+.hero-copy-eyebrow { color: rgba(255, 255, 255, .72); }
+.hero-copy h2 > span { color: rgba(255, 255, 255, .78); }
+.hero-copy > p:not(.hero-copy-eyebrow) { color: rgba(255, 255, 255, .8); }
+.scroll-cue { color: rgba(255, 255, 255, .7); }
+.hero-side-note { color: rgba(255, 255, 255, .45); }
+.button-text { color: #ffffff; }
+
+/* shared section type */
+.eyebrow,
+.expertise-section .eyebrow,
+.developer-contact .eyebrow { color: rgba(255, 255, 255, .74); }
+.section-intro h2 > span,
+.about-copy h2 > span,
+.expertise-section h2 > span,
+.light-section .section-intro h2 > span,
+.light-section .about-copy h2 > span { color: rgba(255, 255, 255, .74); }
+.section-description,
+.expertise-section .section-description { color: rgba(255, 255, 255, .76); }
+
+/* about */
+.about-copy > p:not(.eyebrow) { color: rgba(255, 255, 255, .8); }
+.about-identity strong { color: #ffffff; }
+.about-identity div > span { color: rgba(255, 255, 255, .66); }
+.engineering-card-top { color: rgba(255, 255, 255, .68); }
+.engineering-card-heading p { color: rgba(255, 255, 255, .72); }
+.architecture-node p { color: rgba(255, 255, 255, .64); }
+.architecture-node-tools { color: rgba(255, 255, 255, .6); }
+.engineering-card-footer { color: rgba(255, 255, 255, .66); }
+
+/* work */
+.project-filters button { color: rgba(255, 255, 255, .7); }
+.project-filters button:hover,
+.project-filters button.active { color: #ffffff; }
+.work-toolbar > p { color: rgba(255, 255, 255, .66); }
+.project-concept-badge { color: rgba(255, 255, 255, .8); }
+.project-cover-button > span { color: #ffffff; }
+.project-category-line { color: rgba(255, 255, 255, .72); }
+.project-category-line small { color: rgba(255, 255, 255, .56); }
+.project-card-copy > p { color: rgba(255, 255, 255, .76); }
+.project-tech-tags > span { color: rgba(255, 255, 255, .72); }
+.work-footnote,
+.work-footnote p { color: rgba(255, 255, 255, .62); }
+
+/* expertise */
+.expertise-card small { color: rgba(255, 255, 255, .55); }
+.expertise-card > p { color: rgba(255, 255, 255, .76); }
+.expertise-tags > span { color: rgba(255, 255, 255, .72); }
+
+/* process */
+.process-grid p { color: rgba(255, 255, 255, .76); }
+.developer-faq h3 > span { color: rgba(255, 255, 255, .74); }
+.developer-faq-item > button { color: #ffffff; }
+.developer-faq-answer p { color: rgba(255, 255, 255, .74); }
+
+/* contact and form */
+.developer-contact-copy h2 > span { color: rgba(255, 255, 255, .78); }
+.developer-contact-copy > p:not(.eyebrow):not(.contact-email-pending) { color: rgba(255, 255, 255, .8); }
+.contact-promise > span { color: rgba(255, 255, 255, .76); }
+.contact-email,
+.contact-email-pending { color: rgba(255, 255, 255, .7); }
+.enquiry-form-heading { color: #ffffff; }
+.enquiry-form-heading small { color: rgba(255, 255, 255, .62); }
+.project-enquiry-form label { color: rgba(255, 255, 255, .82); }
+.project-enquiry-form input,
+.project-enquiry-form textarea { color: #ffffff; }
+.project-enquiry-form input::placeholder,
+.project-enquiry-form textarea::placeholder { color: rgba(255, 255, 255, .5); }
+.enquiry-form-bottom > p { color: rgba(255, 255, 255, .66); }
+.enquiry-form-note { color: rgba(255, 255, 255, .6); }
+
+/* footer */
+.footer-message h3 > span { color: rgba(255, 255, 255, .74); }
+.footer-message > p { color: rgba(255, 255, 255, .68); }
+.footer-links > span,
+.footer-connect > span { color: rgba(255, 255, 255, .62); }
+.footer-links > a { color: rgba(255, 255, 255, .76); }
+.footer-links > a:hover { color: #ffffff; }
+.footer-connect > a { color: #ffffff; }
+.footer-connect > p { color: rgba(255, 255, 255, .68); }
+.footer-bottom { color: rgba(255, 255, 255, .62); }
+.footer-bottom > a { color: rgba(255, 255, 255, .76); }
+
+/* inline links stay white type, with purple reserved for the hover cue */
+.light-section .inline-link,
+.project-card-bottom > .text-button { color: #ffffff; }
+
+/* project dialog */
+.project-dialog-nav > p { color: rgba(255, 255, 255, .72); }
+.project-dialog-nav [role=tab] { color: rgba(255, 255, 255, .7); }
+.project-dialog-nav [aria-selected=true] { color: #ffffff; }
+.case-label { color: rgba(255, 255, 255, .72); }
+.project-overview-heading > p,
+.project-overview-grid p { color: rgba(255, 255, 255, .78); }
+.project-overview-grid li { color: rgba(255, 255, 255, .78); }
+.project-overview-grid p.architecture-note { color: rgba(255, 255, 255, .6); }
+.project-demo-disclosure p { color: rgba(255, 255, 255, .78); }
+.project-demo-disclosure small { color: rgba(255, 255, 255, .6); }
+.prototype-note { color: rgba(255, 255, 255, .64); }
+.enquiry-draft > p:first-child { color: rgba(255, 255, 255, .76); }
+.enquiry-draft > textarea { color: rgba(255, 255, 255, .86); }
+.enquiry-draft .draft-status { color: rgba(255, 255, 255, .7); }
+
+/* =========================================================================
+   Stack tiles on white
+   The cards invert to white with black type. Brand marks keep their official
+   simple-icons colours, which are authored for light backgrounds, so they
+   read better here than they did on the dark card.
+   ========================================================================= */
+
+.ts-tile {
+  border-color: #ffffff;
+  background: linear-gradient(150deg, #ffffff, #efefef);
+}
+
+.ts-tile > b { color: #111111; }
+.ts-tile > small { color: rgba(17, 17, 17, .66); }
+
+/* The mark sits on a near black chip rather than directly on the white card.
+   React at 61dafb and Tailwind at 06b6d4 are simply low contrast on white,
+   and tinting the chip with their own hue would not fix that. A dark chip
+   keeps every mark at its exact official colour and still legible, and it
+   ties the tile back to the 111111 section behind it. */
+.ts-mark {
+  border-color: rgba(17, 17, 17, .14);
+  background: color-mix(in srgb, var(--brand) calc(var(--lit) * 26%), #141414);
+}
+
+.ts-mark > svg {
+  opacity: 1;
+  filter: saturate(calc(.92 + var(--lit) * .3))
+          brightness(calc(1 + var(--lit) * .12))
+          drop-shadow(0 0 calc(var(--lit) * 9px) color-mix(in srgb, var(--brand) 55%, transparent));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ts-tile:hover { border-color: color-mix(in srgb, var(--brand) 55%, #ffffff); }
+}
+
+/* =========================================================================
+   No purple type, final pass
+   Earlier rules scoped to .light-section and .site-dialog outrank the plain
+   element selectors used in the white pass above, so the about, work and
+   process eyebrows stayed purple. These match that specificity. Hover and
+   active states are included: they never show in a resting scan but they
+   are still type the user reads.
+   Purple now survives only as non type accent: icons, eyebrow dots, focus
+   rings, borders and glows.
+   ========================================================================= */
+
+.light-section .eyebrow,
+.site-dialog .eyebrow { color: rgba(255, 255, 255, .74); }
+
+.light-section .inline-link,
+.light-section .text-button,
+.site-dialog .inline-link,
+.site-dialog .text-button { color: #ffffff; }
+
+/* hover keeps a brightness cue rather than a hue change */
+.inline-link:hover,
+.text-button:hover,
+.light-section .inline-link:hover,
+.light-section .text-button:hover,
+.site-dialog .inline-link:hover,
+.site-dialog .text-button:hover { color: rgba(255, 255, 255, .78); }
+
+.light-section .button-outline,
+.site-dialog .button-outline { color: #ffffff; }
+
+.project-filters button:hover,
+.project-dialog-nav [role=tab]:hover { color: #ffffff; }
+
+/* dark type on the light pill buttons goes fully neutral */
+.button-white { color: #111111; }
+.skip-link { color: #111111; }
+
+/* the hero headline fades through a neutral grey rather than a purple grey */
+.hero-title-scene h1 {
+  background: linear-gradient(to bottom, #ffffff 12%, #c9c9c9 33%, var(--bg) 83%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+/* =========================================================================
+   How I work: icon markers
+   The 01 to 04 numerals and the dot markers become glyphs. Order is still
+   carried by the markup, and the icons are decorative, so they are hidden
+   from assistive tech rather than announced as content.
+   ========================================================================= */
+
+.process-number {
+  width: 38px;
+  height: 38px;
+  color: #c09aee;
+}
+
+.process-number > svg { width: 17px; height: 17px; }
+
+/* the eyebrow glyph replaces the 5px dot, so it needs its own sizing */
+.eyebrow > svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: #a879cc;
+}
+
+/* =========================================================================
+   Modern Website Font: Inter
+   ========================================================================= */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --reading: 'Inter', Manrope, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body, button, input, textarea, select, h1, h2, h3, h4, h5, p, span, a, label {
+  font-family: var(--reading);
+}
+
+/* =========================================================================
+   Borderless Form Styling
+   Remove borders from form container, input fields, textarea and dividers.
+   ========================================================================= */
+.project-enquiry-form {
+  border: none !important;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+}
+
+.project-enquiry-form input,
+.project-enquiry-form textarea {
+  border: none !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.project-enquiry-form input:focus,
+.project-enquiry-form textarea:focus {
+  border: none !important;
+  outline: 2px solid rgba(164, 119, 245, 0.5) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+}
+
+.enquiry-form-note {
+  border-top: none !important;
+}
+
+@media (max-width: 359px) {
+  .project-filters {
+    gap: 2px !important;
+    padding: 2px !important;
+  }
+  .project-filters button {
+    padding: 5px 4px !important;
+    font-size: 7.5px !important;
+    gap: 2px !important;
+    letter-spacing: -0.02em;
+  }
+  .project-filters button > span {
+    min-width: 11px !important;
+    height: 11px !important;
+    font-size: 6px !important;
+  }
+}
+
+/* =========================================================================
+   Logo Without 'X' Mark
+   ========================================================================= */
+.brand-mark {
+  display: none !important;
+}
+
+.brand-name {
+  width: 140px;
+  height: auto;
+}
+
+.footer-brand .brand-name {
+  width: 145px;
+  height: auto;
+  opacity: 0.85;
+  transition: opacity 0.25s;
+}
+
+.footer-brand:hover .brand-name {
+  opacity: 1;
+}
+
+/* =========================================================================
+   Black Navigation & Mobile Nav
+   ========================================================================= */
+.nav-shell {
+  background: rgba(3, 3, 3, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.mobile-toggle {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+.mobile-navigation {
+  background: #000000 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95) !important;
+}
+
+.mobile-navigation a {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.mobile-navigation a:hover {
+  color: #a477f5 !important;
+}
+
+.mobile-navigation small {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.mobile-navigation > a > svg {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.mobile-navigation > p {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.mobile-menu-label {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
